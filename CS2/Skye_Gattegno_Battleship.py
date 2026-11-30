@@ -17,7 +17,7 @@ import random
 
 def display_board(board):
         '''
-    Discription:
+    Description:
         Displays user's 5 by 5 battelship board, including ships and spot numbers
 
     Parameters:
@@ -29,7 +29,7 @@ def display_board(board):
         for row in range (5):
             print(board[row][0], "|", board[row][1], "|", board[row][2], "|", board[row][3], "|", board[row][4])
             if row < 4:
-                print("----------------------")
+                print("----------------------")                                #Display 5 by 5 board
 
 def display_computer_board(board):
     '''
@@ -45,11 +45,11 @@ def display_computer_board(board):
     '''
     for row in range(5):
         for col in range(5):
-            if board[row][col] == "H" or board[row][col] == "M":
-                print(board[row][col], end = " ")
+            if board[row][col] == "H" or board[row][col] == "M":             #H = hit and M = miss
+                print(board[row][col], end = " ")                            #print board with hit and miss marks
             else:
-                print("-", end = " ")
-        print()
+                print("-", end = " ")                                        #blank space = end of line
+        print()                                                              #print each line
 
 def user_place_ship(board, spot):
     '''
@@ -67,7 +67,7 @@ def user_place_ship(board, spot):
     counter = 1
     for row in range(5):
         for col in range(5):
-            if counter == spot:
+            if counter == spot:                           
                 if board[row][col] == "S":
                     return False
                 else:
