@@ -1,15 +1,19 @@
-import random
-
 #############################################################
-# Program Name: Dot Wars                                    #
+# Final Name: Battleship_Skye_Gattegno                      #
+#                                                           #
 # Author: Skye Gattegno                                     #
+#                                                           #
 # Description: The user places 5 ships and is unaware of    #
 # the spot of their oppoenent's ships. The user then had 10 #
-# guesses to hit their opponent's ship and whiever hits the #
-# mose ships wins                                           #
+# guesses to hit their opponent's ship and whoever hits the #
+# most ships wins                                           #
+#                                                           #
 # Challenges: play again                                    #
+#                                                           #
 # Bugs: none                                                #
 #############################################################
+
+import random
 
 def display_board(board):
         '''
@@ -234,8 +238,8 @@ def main():
     while play_again(answer):
 
         user_board = [
-            ["1", "2", "3", "4", "5"],
-            ["6", "7", "8", "9", "10"],
+            [" 1", " 2", " 3", " 4", " 5"],
+            [" 6", " 7", " 8", " 9", "10"],
             ["11", "12", "13", "14", "15"],
             ["16", "17", "18", "19", "20"],
             ["21", "22", "23", "24", "25"],
