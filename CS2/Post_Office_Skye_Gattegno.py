@@ -14,7 +14,6 @@
 # Source: https://www.geeksforgeeks.org/python/how-to-       #
 # format-numbers-as-currency-strings-in-python/              #                                   
 ##############################################################
-#import locale
 
 def get_size (length, height, width):
 
@@ -35,7 +34,7 @@ def get_size (length, height, width):
     elif length >= 4.25 and length <= 6 and height >= 6 and height <= 11.5 and width >= 0.007 and width <= 0.015:
         size = "large card"
     elif length >= 3.5 and length <= 6.125 and height >= 5 and height <= 11.5 and width >= 0.016 and width <= 0.25:
-        size = "evelope"
+        size = "envelope"
     elif length >= 6.125 and length <= 24 and height >=11 and height <= 18 and width >= 0.25 and width <= 0.5:
         size = "large envelope"
     elif length + 2 * width + 2 * height <= 84:
@@ -79,35 +78,6 @@ def get_zone(zip_code):
         zone = 0
     return zone
 
-def get_ending_zone(end_zip):
-
-    '''
-    DESCRIPTION:
-        Gets the zip code of where the user would like to deliver the mail to determine ending zone
-
-    PARAMETERS:
-        end_zip (zip code the mail is being delivered to)
-
-    RETURNS:
-        end_zone
-    '''
-    end_zip = int(end_zip)
-
-    if end_zip >= 1 and end_zip <= 6999:
-        end_zone = 1
-    elif end_zip >= 7000 and end_zip <= 19999:
-        end_zone = 2
-    elif end_zip >= 20000 and end_zip <= 35999:
-        end_zone = 3
-    elif end_zip >= 36000 and end_zip <= 62999:
-        end_zone = 4
-    elif end_zip >= 63000 and end_zip <= 84999:
-        end_zone = 5
-    elif end_zip >= 85000 and end_zip <= 99999:
-        end_zone = 6
-    else:
-        end_zone = 0
-    return end_zone
 
 def get_distance(start_zone, end_zone):
     '''
@@ -120,12 +90,10 @@ def get_distance(start_zone, end_zone):
     RETURNS:
         distance
     '''
-    distance = start_zone - end_zone
-    #total distance is starting zip code minus ending zip code
-    if distance < 0:
-    #if distance is a negative multiply by -1 to make it positive
-        distance = distance * -1
-    return distance
+    if start_zone == 0 or end_zone == 0:
+        return 0
+    
+    return abs(start_zone - end_zone)
 
 def get_price(size, distance):
     '''
@@ -138,6 +106,8 @@ def get_price(size, distance):
     RETURNS:
         price
     '''
+    if size == "UNMAILABLE" or distance == 0:
+        price = "UNMAILABLE"
     if size == "card":
         price = 0.20 + 0.03 * distance
     elif size == "large card":
@@ -151,7 +121,7 @@ def get_price(size, distance):
     elif size == "large package":
         price = 3.95 + 0.35 * distance
     else:
-        price = "UNMAILABLE"
+        price = 0
     return price
 
 def main():
@@ -167,21 +137,27 @@ def main():
         length = float(words[0])
         height = float(words[1])
         width = float(words[2])
-        zip_code = float(words[3])
+        start_zip = float(words[3])
         end_zip = float(words[4])
 
         size = get_size(length, height, width)
         #get size
-        start_zone = get_zone(zip_code)
+        start_zone = get_zone(start_zip)
         #get starting zone
-        end_zone = get_ending_zone(end_zip)
+        end_zone = get_zone(end_zip)
         #get ending zone
         distance = get_distance(start_zone, end_zone)
         #get distance
         price = get_price(size, distance)
         #get price
-        #print(f"{price:.2f}".lstrip("0"))
-        print (price)
+
+        if size != "UNMAILABLE" and distance != 0:
+            if price < 1:
+                print("{:.2f}".format(price).replace("0.", "."))
+            else:
+                print("{:.2f}".format(price))
+        else:
+            print("UNMAILABLE")
         turns = turns + 1
         #add one to turns
 main()
